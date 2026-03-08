@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0A0A0A"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>HangOut Publications · Addition College</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --gold:#FFB800; --gold2:#FFA500; --green:#1A7A3C; --green2:#25A85A;
+  --red:#CC0000; --black:#0A0A0A; --cream:#FFFDF5; --card:#FFFFFF;
+  --border:#EAE2CC; --muted:#7A7060; --shadow:0 2px 16px rgba(10,10,10,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;min-height:100vh;}
+
+/* KENTE */
+.kente{height:8px;background:repeating-linear-gradient(90deg,#CC0000 0 18px,#FFB800 18px 36px,#1A7A3C 36px 54px,#0A0A0A 54px 68px,#FFB800 68px 84px,#CC0000 84px 100px,#1A7A3C 100px 118px,#0A0A0A 118px 132px);}
+
+/* GATE */
+#gate{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background-image:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(255,184,0,0.18) 0%,transparent 60%);}
+.gate-card{width:100%;max-width:380px;animation:fadeUp 0.5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.gate-logo-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px;}
+.hp-badge{width:52px;height:52px;border-radius:14px;background:rgba(255,184,0,0.12);border:1.5px solid rgba(255,184,0,0.3);display:flex;align-items:center;justify-content:center;}
+.gate-brand-name{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);line-height:1;}
+.gate-brand-name span{color:var(--gold2);}
+.gate-brand-sub{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,184,0,0.4);margin-top:3px;}
+.gate-divider{height:1px;background:rgba(255,184,0,0.12);margin-bottom:28px;}
+.gate-heading{font-family:'Playfair Display',serif;font-size:1rem;color:#fff;margin-bottom:5px;}
+.gate-sub{font-size:0.78rem;color:rgba(255,255,255,0.35);margin-bottom:22px;}
+.field-label{font-size:0.67rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,184,0,0.55);display:block;margin-bottom:7px;}
+.field-input{width:100%;font-family:'DM Sans',sans-serif;font-size:0.95rem;padding:13px 16px;border:1.5px solid rgba(255,184,0,0.18);border-radius:12px;background:rgba(255,255,255,0.05);color:#fff;outline:none;transition:border-color 0.2s,background 0.2s;margin-bottom:12px;}
+.field-input:focus{border-color:var(--gold);background:rgba(255,184,0,0.05);}
+.field-input::placeholder{color:rgba(255,255,255,0.2);}
+.gate-err{font-size:0.74rem;color:#ff8080;background:rgba(204,0,0,0.12);border:1px solid rgba(204,0,0,0.25);border-radius:8px;padding:9px 14px;margin-bottom:12px;display:none;}
+.gate-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--black);font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.gate-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,184,0,0.4);}
+.gate-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+.gate-switch{text-align:center;margin-top:18px;font-size:0.78rem;color:rgba(255,255,255,0.35);}
+.gate-switch a{color:var(--gold);cursor:pointer;text-decoration:underline;}
+
+/* HEADER */
+.header{background:var(--black);height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,184,0,0.1);}
+.header-left{display:flex;align-items:center;gap:11px;}
+.header-badge{width:34px;height:34px;border-radius:9px;background:rgba(255,184,0,0.12);border:1px solid rgba(255,184,0,0.25);display:flex;align-items:center;justify-content:center;}
+.header-brand{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);}
+.header-brand span{color:var(--gold2);}
+.header-sub{font-size:0.58rem;letter-spacing:0.14em;color:rgba(255,184,0,0.35);text-transform:uppercase;margin-top:1px;}
+.conn-pill{display:flex;align-items:center;gap:6px;padding:5px 13px;border-radius:20px;font-size:0.68rem;font-weight:600;letter-spacing:0.04em;background:rgba(255,184,0,0.08);color:rgba(255,184,0,0.6);border:1px solid rgba(255,184,0,0.15);transition:all 0.3s;}
+.conn-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.conn-pill.live{background:rgba(37,168,90,0.12);color:var(--green2);border-color:rgba(37,168,90,0.25);}
+.conn-dot.pulse{animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+
+/* PAGE */
+.page{max-width:880px;margin:0 auto;padding:24px 16px 60px;}
+
+/* TABS */
+.tab-bar{display:flex;background:var(--card);border-bottom:2px solid var(--border);overflow-x:auto;}
+.tab{padding:13px 18px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;letter-spacing:0.02em;}
+.tab.active{color:var(--green);border-bottom-color:var(--green);}
+.tab-content{display:none;padding:20px 16px;}
+.tab-content.active{display:block;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:560px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-card{background:var(--card);border-radius:14px;padding:18px 16px;border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.s-total::before{background:var(--black);}
+.stat-card.s-ready::before{background:var(--gold);}
+.stat-card.s-active::before{background:var(--green);}
+.stat-card.s-done::before{background:var(--red);}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;line-height:1;margin-bottom:4px;}
+.stat-label{font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+
+/* SECTION */
+.section{background:var(--card);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px;border:1px solid var(--border);}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1.5px solid var(--cream);}
+.s-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.s-icon.gold{background:rgba(255,184,0,0.14);}
+.s-icon.green{background:rgba(26,122,60,0.1);}
+.s-title{font-family:'Playfair Display',serif;font-size:0.95rem;}
+.s-sub{font-size:0.7rem;color:var(--muted);margin-top:2px;}
+
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:560px){.form-row{grid-template-columns:1fr;}}
+.form-group{margin-bottom:12px;}
+.form-label{font-size:0.65rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px;}
+.form-input,.form-textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:0.86rem;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;background:var(--cream);color:var(--black);outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,184,0,0.1);}
+.form-textarea{resize:vertical;min-height:100px;font-size:0.82rem;line-height:1.6;}
+.notice{font-size:0.76rem;color:#664400;line-height:1.7;background:rgba(255,184,0,0.07);border:1px solid rgba(255,184,0,0.22);border-radius:9px;padding:11px 14px;margin-bottom:14px;}
+.notice strong{color:var(--green);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;padding:9px 16px;border-radius:9px;border:none;cursor:pointer;transition:all 0.18s;white-space:nowrap;}
+.btn-gold{background:var(--gold);color:var(--black);}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,184,0,0.35);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:var(--green2);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-outline{background:transparent;color:var(--black);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-sm{padding:6px 12px;font-size:0.72rem;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:0.8rem;}
+thead{background:var(--black);}
+thead th{padding:11px 13px;text-align:left;font-size:0.58rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#FFFDF0;}
+tbody td{padding:11px 13px;vertical-align:middle;}
+.token-code{font-family:'DM Mono',monospace;font-size:0.75rem;font-weight:500;color:var(--green);background:rgba(26,122,60,0.08);padding:3px 8px;border-radius:5px;}
+.status-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:0.58rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;}
+.s-ready{background:rgba(255,184,0,0.1);color:#886600;border:1px solid rgba(255,184,0,0.28);}
+.s-active{background:rgba(26,122,60,0.1);color:var(--green);border:1px solid rgba(26,122,60,0.24);}
+.s-done{background:rgba(13,13,13,0.06);color:var(--muted);border:1px solid var(--border);}
+.s-blocked{background:rgba(204,0,0,0.08);color:var(--red);border:1px solid rgba(204,0,0,0.2);}
+.name-cell{font-weight:600;font-size:0.82rem;}
+.icon-btn{width:28px;height:28px;border-radius:7px;border:1.5px solid var(--border);background:var(--cream);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:0.8rem;transition:all 0.15s;}
+.icon-btn:hover{border-color:var(--gold);background:rgba(255,184,0,0.1);}
+.empty-row td{text-align:center;padding:36px;color:var(--muted);font-size:0.8rem;}
+
+/* ── VERIFY PORTAL ── */
+#verifyRoot{display:none;background:var(--cream);min-height:100vh;}
+.verify-hero{background:linear-gradient(135deg,var(--green) 0%,var(--black) 100%);color:#fff;text-align:center;padding:44px 20px 40px;position:relative;overflow:hidden;}
+.verify-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.v-badge{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;position:relative;}
+.verify-hero h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;margin-bottom:8px;position:relative;}
+.verify-hero p{font-size:13px;opacity:0.8;max-width:300px;margin:0 auto;line-height:1.6;position:relative;}
+.v-card{background:#fff;border-radius:16px;padding:24px;margin:20px 14px;box-shadow:0 4px 20px rgba(26,107,60,0.08);border:1px solid #d0e8d8;}
+.v-card h3{font-family:'Playfair Display',serif;font-size:15px;color:var(--green);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.v-label{display:block;font-size:11px;font-weight:600;color:#6b8f74;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
+.v-input{width:100%;padding:13px 15px;border:2px solid #d0e8d8;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--black);background:#f5f9f6;outline:none;margin-bottom:13px;transition:border-color 0.2s;}
+.v-input:focus{border-color:var(--green2);background:#fff;}
+.v-btn{width:100%;padding:15px;background:var(--green);color:#fff;border:none;border-radius:9px;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;cursor:pointer;transition:background 0.2s;}
+.v-btn:hover{background:var(--green2);}
+.v-result{display:none;background:#fff;border-radius:14px;margin:0 14px 20px;overflow:hidden;box-shadow:0 4px 24px rgba(26,107,60,0.12);border:1px solid #d0e8d8;animation:fadeUp 0.4s ease;}
+.v-result-head{background:var(--green);color:#fff;padding:18px 20px;text-align:center;}
+.verified-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;margin-bottom:10px;letter-spacing:0.5px;}
+.v-result-head h3{font-family:'Playfair Display',serif;font-size:18px;}
+.v-result-body{padding:20px;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #d0e8d8;font-size:13px;}
+.info-row:last-child{border-bottom:none;}
+.info-lbl{color:#6b8f74;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.3px;}
+.info-val{font-weight:600;}
+.score-display{text-align:center;padding:20px;background:#f5f9f6;border-radius:10px;margin:14px 0;}
+.score-num{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:var(--green);line-height:1;}
+.score-lbl{font-size:12px;color:#6b8f74;margin-top:3px;}
+.grade-pill{display:inline-block;padding:5px 18px;border-radius:20px;font-weight:700;font-size:15px;margin-top:7px;}
+.grade-A{background:#d4edda;color:#1a6b3c;}
+.grade-B{background:#cce5ff;color:#004085;}
+.grade-C{background:#fff3cd;color:#856404;}
+.grade-D{background:#f8d7da;color:#721c24;}
+.grade-F{background:#f8d7da;color:#721c24;}
+.v-notfound{display:none;background:#fff5f5;border:1px solid #fcc;border-radius:12px;padding:22px;text-align:center;margin:0 14px 20px;animation:fadeUp 0.3s ease;}
+.warn-box{background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:13px;font-size:12px;color:#92400e;margin-top:14px;line-height:1.5;display:flex;gap:8px;align-items:flex-start;}
+
+/* STUDENT SUBMIT */
+#submitRoot{display:none;background:var(--black);min-height:100vh;flex-direction:column;background-image:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(255,184,0,0.14) 0%,transparent 60%);}
+.sub-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 20px;}
+.sub-card{width:100%;max-width:440px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,184,0,0.15);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:fadeUp 0.45s ease both;}
+.sub-top{background:rgba(255,184,0,0.06);border-bottom:1px solid rgba(255,184,0,0.12);padding:26px 26px 22px;text-align:center;}
+.logo-ring{width:56px;height:56px;border-radius:14px;background:rgba(255,184,0,0.1);border:1.5px solid rgba(255,184,0,0.25);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.sub-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);}
+.sub-brand span{color:var(--gold2);}
+.sub-brand-sub{font-size:0.58rem;letter-spacing:0.2em;color:rgba(255,184,0,0.35);text-transform:uppercase;margin-top:3px;}
+.sub-body{padding:26px;}
+#subStateLoading,#subStateError,#subStateForm,#subStateSuccess{display:none;}
+#subStateLoading{text-align:center;padding:20px 0;}
+.spinner{width:34px;height:34px;border:3px solid rgba(255,184,0,0.15);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-size:0.8rem;color:rgba(255,255,255,0.4);}
+.error-box{background:rgba(204,0,0,0.1);border:1px solid rgba(204,0,0,0.25);border-radius:12px;padding:20px;text-align:center;}
+.error-icon{font-size:2rem;margin-bottom:10px;}
+.error-title{font-family:'Playfair Display',serif;font-size:1rem;color:#ff8080;margin-bottom:6px;}
+.error-msg{font-size:0.76rem;color:rgba(255,255,255,0.4);line-height:1.6;}
+.student-badge{background:rgba(255,184,0,0.07);border:1px solid rgba(255,184,0,0.18);border-radius:11px;padding:13px 16px;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.student-avatar{width:38px;height:38px;border-radius:9px;background:rgba(255,184,0,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.student-name{font-weight:600;font-size:0.88rem;color:#fff;}
+.student-idx{font-size:0.7rem;color:rgba(255,184,0,0.55);margin-top:2px;}
+.sub-label{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);display:block;margin-bottom:8px;}
+.drop-zone{border:2px dashed rgba(255,184,0,0.25);border-radius:13px;padding:30px 20px;text-align:center;cursor:pointer;transition:all 0.2s;background:rgba(255,255,255,0.02);margin-bottom:16px;position:relative;}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--gold);background:rgba(255,184,0,0.05);}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.drop-icon{font-size:2rem;margin-bottom:9px;}
+.drop-title{font-size:0.86rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:3px;}
+.drop-sub{font-size:0.7rem;color:rgba(255,255,255,0.3);}
+.file-preview{background:rgba(37,168,90,0.08);border:1px solid rgba(37,168,90,0.2);border-radius:9px;padding:11px 14px;margin-bottom:16px;display:none;align-items:center;gap:10px;}
+.file-preview-icon{font-size:1.3rem;flex-shrink:0;}
+.file-preview-name{font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.8);word-break:break-all;}
+.file-preview-size{font-size:0.68rem;color:rgba(255,255,255,0.35);margin-top:2px;}
+.file-remove{margin-left:auto;width:26px;height:26px;border-radius:6px;border:none;background:rgba(204,0,0,0.15);color:#ff8080;cursor:pointer;font-size:0.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.progress-wrap{margin-bottom:16px;display:none;}
+.progress-label{display:flex;justify-content:space-between;font-size:0.68rem;color:rgba(255,255,255,0.4);margin-bottom:5px;}
+.progress-bar-bg{height:5px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;}
+.progress-bar{height:100%;background:var(--gold);border-radius:99px;transition:width 0.2s;width:0%;}
+.submit-btn{width:100%;padding:13px;border:none;border-radius:11px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--black);font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,184,0,0.4);}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.success-wrap{text-align:center;padding:10px 0;}
+.success-anim{font-size:3.5rem;margin-bottom:14px;}
+.success-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;margin-bottom:8px;}
+.success-msg{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:14px;}
+.success-detail{font-size:0.74rem;color:rgba(255,184,0,0.6);line-height:2;background:rgba(255,184,0,0.05);border:1px solid rgba(255,184,0,0.15);border-radius:10px;padding:12px 16px;}
+
+/* RESULTS VIEW */
+#resultsStats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.grade-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:800;font-size:0.82rem;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black);color:#fff;padding:11px 22px;border-radius:10px;font-size:0.8rem;font-weight:500;transition:transform 0.3s;z-index:9999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.err{background:var(--red);}
+
+/* OFFLINE */
+#offlineOverlay{display:none;position:fixed;inset:0;background:rgba(10,10,10,0.95);z-index:99999;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     ADMIN ROOT
+══════════════════════════════ -->
+<div id="adminRoot" style="display:none">
+
+  <!-- LOGIN GATE -->
+  <div id="gate">
+    <div class="gate-card">
+      <div class="gate-logo-wrap">
+        <div class="hp-badge">
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="24" y="29" font-family="serif" font-weight="bold" font-size="13" fill="#FFB800" text-anchor="middle">HP</text>
+          </svg>
+        </div>
+        <div>
+          <div class="gate-brand-name">Hang<span>Out</span></div>
+          <div class="gate-brand-sub">Publications · Admin</div>
+        </div>
+      </div>
+      <div class="gate-divider"></div>
+      <div class="gate-heading">Admin Login</div>
+      <div class="gate-sub">Enter your password to access the panel</div>
+      <div class="gate-err" id="gateErr"></div>
+      <label class="field-label">Password</label>
+      <input class="field-input" type="password" id="gatePass" placeholder="••••••••" onkeydown="if(event.key==='Enter')unlock()"/>
+      <button class="gate-btn" onclick="unlock()">🔓 Enter Admin Panel</button>
+      <div class="gate-switch">Student? <a onclick="showVerify()">Check your result here →</a></div>
+    </div>
+  </div>
+
+  <!-- ADMIN APP -->
+  <div id="app" style="display:none">
+    <div class="kente"></div>
+    <div class="header">
+      <div class="header-left">
+        <div class="header-badge">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="24" y="29" font-family="serif" font-weight="bold" font-size="13" fill="#FFB800" text-anchor="middle">HP</text>
+          </svg>
+        </div>
+        <div>
+          <div class="header-brand">Hang<span>Out</span></div>
+          <div class="header-sub">Publications · Admin</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="conn-pill" id="connPill"><div class="conn-dot pulse"></div><span id="connText">Connecting…</span></div>
+        <button class="btn btn-sm btn-outline" onclick="showVerify()" style="color:#FFB800;border-color:rgba(255,184,0,0.3);">🔗 Portal</button>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tab-bar">
+      <div class="tab active" onclick="switchTab('tokens')">🎟 Tokens</div>
+      <div class="tab" onclick="switchTab('results')">🏆 Results</div>
+      <div class="tab" onclick="switchTab('verify')">✅ Verify</div>
+      <div class="tab" onclick="switchTab('firebase')">🔥 Firebase</div>
+      <div class="tab" onclick="switchTab('settings')">⚙️ Settings</div>
+    </div>
+
+    <!-- TOKENS TAB -->
+    <div class="tab-content active" id="tab-tokens">
+      <div class="stats-grid">
+        <div class="stat-card s-total"><div class="stat-num" id="sTotal">0</div><div class="stat-label">Total</div></div>
+        <div class="stat-card s-ready"><div class="stat-num" style="color:var(--gold)" id="sReady">0</div><div class="stat-label">Ready</div></div>
+        <div class="stat-card s-active"><div class="stat-num" style="color:var(--green)" id="sActive">0</div><div class="stat-label">Active</div></div>
+        <div class="stat-card s-done"><div class="stat-num" style="color:var(--red)" id="sDone">0</div><div class="stat-label">Done</div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div class="s-icon green">🎟</div>
+          <div><div class="s-title">Generate Exam Tokens</div><div class="s-sub">One token per student — links them to the exam</div></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Exam Page URL (GitHub Pages)</label>
+          <input class="form-input" id="examUrl" placeholder="https://yourusername.github.io/repo/"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Student List — Name · Index Number (one per line)</label>
+          <textarea class="form-textarea" id="studentList" placeholder="Kofi Mensah · UPS2023001&#10;Ama Asante · UPS2023002&#10;Kweku Boateng · UPS2023003"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="generateTokens()">⚡ Generate Tokens</button>
+          <button class="btn btn-outline btn-sm" onclick="clearAllTokens()">🗑 Clear All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div class="s-icon green">📋</div>
+          <div><div class="s-title">Student Tokens</div><div class="s-sub">Send exam access links to students</div></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button class="btn btn-green btn-sm" onclick="sendAllWhatsApp()">📲 Send All via WhatsApp</button>
+          <button class="btn btn-outline btn-sm" onclick="refreshTokens()">🔄 Refresh</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📥 Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Student</th><th>Index</th><th>Token</th><th>Link</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="tokenBody"><tr class="empty-row"><td colspan="7">No tokens yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS TAB -->
+    <div class="tab-content" id="tab-results">
+      <div class="section">
+        <div class="section-head">
+          <div class="s-icon" style="background:rgba(26,122,60,0.1)">🏆</div>
+          <div><div class="s-title">Exam Results</div><div class="s-sub">Live grades submitted by students</div></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button class="btn btn-outline btn-sm" onclick="refreshResults()">🔄 Refresh</button>
+          <button class="btn btn-outline btn-sm" onclick="exportResultsCSV()">📥 Export CSV</button>
+          <button class="btn btn-green btn-sm" onclick="pushResultsToVerify()">📤 Push to Verify Portal</button>
+        </div>
+        <div id="resultsStats"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Student</th><th>ID / Prog</th><th>Score</th><th>Grade</th><th>Time</th><th>Theory</th></tr></thead>
+            <tbody id="resultsBody"><tr class="empty-row"><td colspan="7">No results yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERIFY TAB (inline result checker) -->
+    <div class="tab-content" id="tab-verify">
+      <div class="section">
+        <div class="section-head">
+          <div class="s-icon gold">✅</div>
+          <div><div class="s-title">Verify a Student Result</div><div class="s-sub">Check if a result is authentic</div></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Index Number</label>
+          <input class="form-input" id="adm-index" placeholder="e.g. 255677">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Verification Code</label>
+          <input class="form-input" id="adm-code" placeholder="e.g. AC-CRK-255677-XXXX" style="text-transform:uppercase">
+        </div>
+        <button class="btn btn-gold" onclick="adminVerify()" style="width:100%">🔎 Verify Result</button>
+        <div id="adminVerifyResult" style="margin-top:16px;display:none;"></div>
+      </div>
+    </div>
+
+    <!-- FIREBASE TAB -->
+    <div class="tab-content" id="tab-firebase">
+      <div class="section">
+        <div class="section-head">
+          <div class="s-icon gold">🔥</div>
+          <div><div class="s-title">Firebase Connection</div><div class="s-sub">Connect to your Firebase Realtime Database</div></div>
+        </div>
+        <div class="notice">Get these from <strong>Firebase Console → Project Settings → Your Apps → SDK Config</strong>. Enable Realtime Database in Test mode.</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">API Key</label><input class="form-input" id="fbKey" placeholder="AIzaSy…"/></div>
+          <div class="form-group"><label class="form-label">Database URL</label><input class="form-input" id="fbUrl" placeholder="https://your-app-rtdb.firebaseio.com"/></div>
+          <div class="form-group"><label class="form-label">Auth Domain</label><input class="form-input" id="fbAuth" placeholder="your-app.firebaseapp.com"/></div>
+          <div class="form-group"><label class="form-label">Project ID</label><input class="form-input" id="fbProject" placeholder="your-app-id"/></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="connectFirebase()">⚡ Connect</button>
+          <button class="btn btn-outline" onclick="saveConfig()">💾 Save Config</button>
+          <button class="btn btn-outline" onclick="loadConfig()">📂 Load Saved</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="tab-content" id="tab-settings">
+      <div class="section">
+        <div class="section-head">
+          <div class="s-icon gold">⚙️</div>
+          <div><div class="s-title">Settings</div><div class="s-sub">Configure your portal</div></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">School Name</label>
+          <input class="form-input" id="s-school" value="Addition College">
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Admin Password</label>
+          <input type="password" class="form-input" id="s-password" placeholder="Leave blank to keep current">
+        </div>
+        <button class="btn btn-gold" onclick="saveSettings()" style="width:100%;margin-bottom:10px">💾 Save Settings</button>
+        <button class="btn btn-outline" onclick="logout()" style="width:100%;margin-bottom:10px">🚪 Logout</button>
+        <button class="btn btn-red" onclick="dangerClear()" style="width:100%">🗑️ Clear All Data</button>
+      </div>
+    </div>
+
+    <!-- THEORY MODAL -->
+    <div id="theoryModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9000;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:#fff;border-radius:16px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--cream)">
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:1rem" id="modalStudentName"></div>
+            <div style="font-size:0.7rem;color:var(--muted);margin-top:2px" id="modalStudentInfo"></div>
+          </div>
+          <button onclick="closeTheoryModal()" style="border:none;background:rgba(204,0,0,0.08);color:var(--red);border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:0.95rem">✕</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     VERIFY PORTAL ROOT
+══════════════════════════════ -->
+<div id="verifyRoot">
+  <div class="kente"></div>
+  <div style="background:var(--black);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(255,184,0,0.12);border:1px solid rgba(255,184,0,0.25);display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="none" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="4 3"/><text x="24" y="29" font-family="serif" font-weight="bold" font-size="13" fill="#FFB800" text-anchor="middle">HP</text></svg>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--gold);">Addition College</div>
+        <div style="font-size:0.55rem;letter-spacing:0.14em;color:rgba(255,184,0,0.35);text-transform:uppercase;">Official Result Portal</div>
+      </div>
+    </div>
+    <button class="btn btn-sm btn-outline" onclick="showAdmin()" style="color:#FFB800;border-color:rgba(255,184,0,0.3);">🔐 Admin</button>
+  </div>
+
+  <div class="verify-hero">
+    <div class="v-badge">🔒 Tamper-Proof</div>
+    <h2>Verify Exam Result</h2>
+    <p>Enter your Index Number and Verification Code to see your official result.</p>
+  </div>
+
+  <div class="v-card">
+    <h3>🔍 Check Your Result</h3>
+    <label class="v-label">Index Number</label>
+    <input type="text" class="v-input" id="v-index" placeholder="e.g. 255677" maxlength="10">
+    <label class="v-label">Verification Code</label>
+    <input type="text" class="v-input" id="v-code" placeholder="e.g. AC-CRK-255677-XXXX" style="text-transform:uppercase;" maxlength="30">
+    <button class="v-btn" onclick="verifyResult()">🔎 Verify Result</button>
+    <div class="warn-box">⚠️ <span>Results shown here are <strong>official and uneditable</strong>. Only this portal confirms authentic scores.</span></div>
+  </div>
+
+  <div class="v-result" id="v-result">
+    <div class="v-result-head">
+      <div class="verified-badge">✅ VERIFIED RESULT</div>
+      <h3 id="vr-name">—</h3>
+      <p id="vr-prog" style="font-size:13px;opacity:0.8;margin-top:4px;">—</p>
+    </div>
+    <div class="v-result-body">
+      <div class="score-display">
+        <div class="score-num" id="vr-score">—</div>
+        <div class="score-lbl" id="vr-pct">— Official Score</div>
+        <div><span class="grade-pill" id="vr-grade">—</span></div>
+      </div>
+      <div class="info-row"><span class="info-lbl">Index Number</span><span class="info-val" id="vr-index">—</span></div>
+      <div class="info-row"><span class="info-lbl">Subject</span><span class="info-val" id="vr-subject">—</span></div>
+      <div class="info-row"><span class="info-lbl">Exam Date</span><span class="info-val" id="vr-date">—</span></div>
+      <div class="info-row"><span class="info-lbl">Time Used</span><span class="info-val" id="vr-time">—</span></div>
+      <div class="info-row"><span class="info-lbl">Verification Code</span><span class="info-val" id="vr-code">—</span></div>
+      <div class="info-row"><span class="info-lbl">Verified At</span><span class="info-val" id="vr-at">—</span></div>
+    </div>
+  </div>
+
+  <div class="v-notfound" id="v-notfound">
+    <div style="font-size:36px;margin-bottom:10px">❌</div>
+    <h4 style="color:#c0392b;font-family:'Playfair Display',serif;margin-bottom:6px;">Result Not Found</h4>
+    <p style="font-size:13px;color:#888;line-height:1.5;">No result matches this Index Number and Code.<br>This may be an edited or fake result slip.</p>
+  </div>
+
+  <div style="text-align:center;padding:20px;font-size:12px;color:#6b8f74;border-top:1px solid #d0e8d8;margin-top:8px;">
+    🏫 Addition College · Powered by HangOut Publications<br>
+    <span style="color:#c0392b;font-weight:600;">Report suspicious results to your teacher.</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     STUDENT SUBMIT ROOT
+══════════════════════════════ -->
+<div id="submitRoot">
+  <div class="kente"></div>
+  <div class="sub-wrap">
+    <div class="sub-card">
+      <div class="sub-top">
+        <div class="logo-ring">
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="24" y="29" font-family="serif" font-weight="bold" font-size="13" fill="#FFB800" text-anchor="middle">HP</text>
+          </svg>
+        </div>
+        <div class="sub-brand">Hang<span>Out</span></div>
+        <div class="sub-brand-sub">Publications · Exam Submission</div>
+      </div>
+      <div class="sub-body">
+        <div id="subStateLoading"><div class="spinner"></div><div class="loading-txt">Verifying your token…</div></div>
+        <div id="subStateError">
+          <div class="error-box">
+            <div class="error-icon">🚫</div>
+            <div class="error-title" id="subErrTitle">Invalid Token</div>
+            <div class="error-msg" id="subErrMsg">This link is not valid or has expired.</div>
+          </div>
+        </div>
+        <div id="subStateForm">
+          <div class="student-badge">
+            <div class="student-avatar">🎓</div>
+            <div>
+              <div class="student-name" id="subStudentName">Student Name</div>
+              <div class="student-idx" id="subStudentIdx">Index Number</div>
+            </div>
+          </div>
+          <label class="sub-label">Upload Your Completed Exam File</label>
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileSelect(this.files[0])"/>
+            <div class="drop-icon">📁</div>
+            <div class="drop-title">Tap to choose file</div>
+            <div class="drop-sub">PDF, Word, or Image — max 20MB</div>
+          </div>
+          <div class="file-preview" id="filePreview">
+            <div class="file-preview-icon" id="prevIcon">📄</div>
+            <div>
+              <div class="file-preview-name" id="prevName"></div>
+              <div class="file-preview-size" id="prevSize"></div>
+            </div>
+            <button class="file-remove" onclick="removeFile()">✕</button>
+          </div>
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-label"><span>Uploading…</span><span id="progressPct">0%</span></div>
+            <div class="progress-bar-bg"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+          <button class="submit-btn" id="submitBtn" onclick="submitExam()">📤 Submit Exam</button>
+        </div>
+        <div id="subStateSuccess">
+          <div class="success-wrap">
+            <div class="success-anim">✅</div>
+            <div class="success-title">Exam Submitted!</div>
+            <div class="success-msg">Your exam has been received. You may now close this page.</div>
+            <div class="success-detail" id="successDetail"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="offlineOverlay" style="display:none;position:fixed;inset:0;background:rgba(10,10,10,0.95);z-index:99999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px;">
+  <div style="font-size:3rem">📡</div>
+  <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:#FFB800;">No Internet Connection</div>
+  <div style="font-size:0.8rem;color:rgba(255,255,255,0.45);max-width:280px;line-height:1.7;">Please check your network and try again.</div>
+  <button onclick="location.reload()" style="margin-top:8px;padding:11px 22px;border:none;border-radius:9px;background:#FFB800;color:#0A0A0A;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.83rem;cursor:pointer;">🔄 Retry</button>
+</div>
+
+<!-- ══════════════════════════════
+     FIREBASE + APP LOGIC
+══════════════════════════════ -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase, ref, set, get, onValue, remove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
+
+// ── ROUTE ──
+const urlToken = new URLSearchParams(location.search).get('token');
+const urlView  = new URLSearchParams(location.search).get('view');
+
+// ── SHARED RESULT STORE (localStorage) ──
+function getResultStore() { try { return JSON.parse(localStorage.getItem('hp_results')||'{}'); } catch(e){return{};} }
+function saveResultStore(data) { localStorage.setItem('hp_results', JSON.stringify(data)); }
+function getSettings() { try { return JSON.parse(localStorage.getItem('hp_settings')||'{}'); } catch(e){return{};} }
+
+window.showVerify = function() {
+  document.getElementById('adminRoot').style.display='none';
+  document.getElementById('verifyRoot').style.display='block';
+  document.getElementById('submitRoot').style.display='none';
+  document.body.style.background='#FFFDF5';
+};
+
+window.showAdmin = function() {
+  document.getElementById('adminRoot').style.display='block';
+  document.getElementById('verifyRoot').style.display='none';
+  document.getElementById('submitRoot').style.display='none';
+  document.body.style.background='#0A0A0A';
+};
+
+// ── VERIFY PORTAL LOGIC ──
+window.verifyResult = function() {
+  const index = document.getElementById('v-index').value.trim();
+  const code  = document.getElementById('v-code').value.trim().toUpperCase();
+  document.getElementById('v-result').style.display='none';
+  document.getElementById('v-notfound').style.display='none';
+  if(!index||!code){toast('Enter both Index Number and Code','err');return;}
+  const store = getResultStore();
+  const key   = index+'_'+code;
+  const r     = store[key];
+  if(r) {
+    document.getElementById('vr-name').textContent   = r.name;
+    document.getElementById('vr-prog').textContent   = r.programme||'';
+    document.getElementById('vr-score').textContent  = r.score+'/'+r.total;
+    document.getElementById('vr-pct').textContent    = Math.round(r.score/r.total*100)+'% — Official Score';
+    document.getElementById('vr-index').textContent  = r.index;
+    document.getElementById('vr-subject').textContent= r.subject||'—';
+    document.getElementById('vr-date').textContent   = r.date||'—';
+    document.getElementById('vr-time').textContent   = r.timeUsed||'—';
+    document.getElementById('vr-code').textContent   = r.code;
+    document.getElementById('vr-at').textContent     = new Date().toLocaleString();
+    const gEl = document.getElementById('vr-grade');
+    gEl.textContent='Grade: '+r.grade; gEl.className='grade-pill grade-'+r.grade;
+    const card=document.getElementById('v-result');
+    card.style.display='block';
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  } else {
+    const nf=document.getElementById('v-notfound');
+    nf.style.display='block';
+    nf.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+};
+
+window.adminVerify = function() {
+  const index = document.getElementById('adm-index').value.trim();
+  const code  = document.getElementById('adm-code').value.trim().toUpperCase();
+  const store = getResultStore();
+  const key   = index+'_'+code;
+  const r     = store[key];
+  const el    = document.getElementById('adminVerifyResult');
+  el.style.display='block';
+  if(r){
+    el.innerHTML=`<div style="background:#d4edda;border:1px solid #a8d5b8;border-radius:10px;padding:14px;font-size:13px;">
+      ✅ <strong>VERIFIED</strong> — ${r.name} | Score: ${r.score}/${r.total} | Grade: ${r.grade}
+    </div>`;
+  } else {
+    el.innerHTML=`<div style="background:#f8d7da;border:1px solid #fcc;border-radius:10px;padding:14px;font-size:13px;">
+      ❌ <strong>NOT FOUND</strong> — No result matches this Index + Code. Possible fake result.
+    </div>`;
+  }
+};
+
+// ── PUSH RESULTS TO VERIFY ──
+window.pushResultsToVerify = function() {
+  if(!results.length){toast('No results to push','err');return;}
+  const store = getResultStore();
+  results.forEach(r => {
+    const code = 'AC-'+r.studentId+'-'+r.token.slice(-4);
+    const key  = (r.studentId||r.token)+'_'+code;
+    store[key] = {
+      name: r.studentName, index: r.studentId||r.token,
+      programme: r.studentProg||'', subject: r.subject||'Exam',
+      score: r.score, total: r.total||50,
+      grade: r.grade, date: new Date(r.submittedAt).toLocaleDateString(),
+      timeUsed: r.timeUsed||'—', code
+    };
+  });
+  saveResultStore(store);
+  toast('✅ '+results.length+' results pushed to Verify Portal!');
+};
+
+// ── STUDENT SUBMISSION ──
+if(urlToken) {
+  document.getElementById('submitRoot').style.display='flex';
+  document.getElementById('adminRoot').style.display='none';
+  document.getElementById('verifyRoot').style.display='none';
+  document.body.style.background='#0A0A0A';
+
+  const FB = {
+    apiKey:'AIzaSyAqVaTAi6FF8F7fgspcF8jxInwPdpe40rs',
+    authDomain:'hangoutpublications-exam.firebaseapp.com',
+    databaseURL:'https://hangoutpublications-exam-default-rtdb.firebaseio.com',
+    projectId:'hangoutpublications-exam',
+    storageBucket:'hangoutpublications-exam.appspot.com'
+  };
+  const app=initializeApp(FB,'submit-'+Date.now());
+  const db=getDatabase(app);
+  const storage=getStorage(app);
+  let tokenData=null, chosenFile=null;
+
+  function subShow(id){['subStateLoading','subStateError','subStateForm','subStateSuccess'].forEach(s=>document.getElementById(s).style.display=s===id?'block':'none');}
+  function subShowError(t,m){document.getElementById('subErrTitle').textContent=t;document.getElementById('subErrMsg').textContent=m;subShow('subStateError');}
+
+  async function initSubmit(){
+    subShow('subStateLoading');
+    try{
+      const snap=await get(ref(db,'tokens/'+urlToken));
+      if(!snap.exists()){subShowError('Invalid Token','This token does not exist. Contact your teacher.');return;}
+      tokenData=snap.val();
+      if(tokenData.status==='blocked'){subShowError('Token Revoked','Your access has been revoked. Contact your teacher.');return;}
+      const subSnap=await get(ref(db,'submissions/'+urlToken));
+      if(subSnap.exists()){showSubSuccess(subSnap.val());return;}
+      document.getElementById('subStudentName').textContent=tokenData.name;
+      document.getElementById('subStudentIdx').textContent=tokenData.indexNo||'No Index';
+      subShow('subStateForm');
+    }catch(e){subShowError('Connection Error','Could not connect. Check your internet.');}
+  }
+
+  window.handleFileSelect=function(file){
+    if(!file)return;
+    if(file.size>20*1024*1024){toast('File too large. Max 20MB.','err');return;}
+    chosenFile=file;
+    const icons={'application/pdf':'📄','application/msword':'📝','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'📝'};
+    const icon=file.type.startsWith('image/')?'🖼':(icons[file.type]||'📎');
+    document.getElementById('prevIcon').textContent=icon;
+    document.getElementById('prevName').textContent=file.name;
+    document.getElementById('prevSize').textContent=fmtBytes(file.size);
+    document.getElementById('filePreview').style.display='flex';
+    document.getElementById('dropZone').style.display='none';
+  };
+
+  window.removeFile=function(){chosenFile=null;document.getElementById('fileInput').value='';document.getElementById('filePreview').style.display='none';document.getElementById('dropZone').style.display='block';};
+
+  window.submitExam=async function(){
+    if(!chosenFile){toast('Please choose a file first','err');return;}
+    const btn=document.getElementById('submitBtn');
+    btn.disabled=true;btn.textContent='Uploading…';
+    document.getElementById('progressWrap').style.display='block';
+    const path='submissions/'+tokenData.token+'/'+chosenFile.name;
+    const task=uploadBytesResumable(sRef(storage,path),chosenFile);
+    task.on('state_changed',
+      snap=>{const pct=Math.round((snap.bytesTransferred/snap.totalBytes)*100);document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressPct').textContent=pct+'%';},
+      err=>{toast('Upload failed: '+err.message,'err');btn.disabled=false;btn.textContent='📤 Submit Exam';document.getElementById('progressWrap').style.display='none';},
+      async()=>{
+        const downloadUrl=await getDownloadURL(task.snapshot.ref);
+        const sub={token:tokenData.token,studentName:tokenData.name,indexNo:tokenData.indexNo||'',fileName:chosenFile.name,fileType:chosenFile.type,fileSize:chosenFile.size,storagePath:path,downloadUrl,submittedAt:Date.now()};
+        await set(ref(db,'submissions/'+tokenData.token),sub);
+        showSubSuccess(sub);
+      }
+    );
+  };
+
+  function showSubSuccess(sub){
+    document.getElementById('successDetail').innerHTML=`📄 <strong style="color:rgba(255,255,255,0.7)">${sub.fileName}</strong><br>⏰ ${new Date(sub.submittedAt).toLocaleString()}<br>👤 ${sub.studentName} · ${sub.indexNo||''}`;
+    subShow('subStateSuccess');
+  }
+
+  initSubmit();
+
+} else if(urlView==='verify') {
+  // Direct link to verify portal
+  window.showVerify();
+} else {
+  // ── ADMIN VIEW ──
+  document.getElementById('adminRoot').style.display='block';
+  document.body.style.background='#0A0A0A';
+
+  const s=getSettings();
+  const ADMIN_PASS=s.password||'hangout@admin2026';
+  let attempts=0,db=null,storage=null,tokens=[],results=[];
+
+  window.unlock=function(){
+    const val=document.getElementById('gatePass').value;
+    const stored=(getSettings().password||'hangout@admin2026');
+    if(val===stored){
+      document.getElementById('gate').style.display='none';
+      document.getElementById('app').style.display='block';
+      document.body.style.background='var(--cream)';
+      loadConfig();renderTokens();
+    } else {
+      attempts++;
+      const err=document.getElementById('gateErr');
+      err.style.display='block';
+      err.textContent='❌ Wrong password. '+(3-attempts)+' attempt(s) left.';
+      document.getElementById('gatePass').value='';
+      if(attempts>=3){document.querySelector('.gate-btn').disabled=true;document.getElementById('gatePass').disabled=true;err.textContent='🔒 Too many attempts. Refresh to try again.';}
+    }
+  };
+
+  window.logout=function(){document.getElementById('gate').style.display='flex';document.getElementById('app').style.display='none';document.body.style.background='#0A0A0A';document.getElementById('gatePass').value='';};
+
+  window.connectFirebase=async function(){
+    const apiKey=document.getElementById('fbKey').value.trim();
+    const databaseURL=document.getElementById('fbUrl').value.trim();
+    const authDomain=document.getElementById('fbAuth').value.trim();
+    const projectId=document.getElementById('fbProject').value.trim();
+    if(!apiKey||!databaseURL){toast('Enter API Key and Database URL first','err');return;}
+    try{
+      const fbapp=initializeApp({apiKey,authDomain,databaseURL,projectId,storageBucket:projectId+'.appspot.com'},'admin-'+Date.now());
+      db=getDatabase(fbapp);storage=getStorage(fbapp);
+      onValue(ref(db,'.info/connected'),snap=>{
+        const pill=document.getElementById('connPill');const txt=document.getElementById('connText');
+        if(snap.val()){pill.className='conn-pill live';txt.textContent='Firebase Live';toast('✅ Firebase connected!');loadTokensFromDB();loadResultsFromDB();}
+        else{pill.className='conn-pill';txt.textContent='Offline';}
+      });
+    }catch(e){toast('Firebase error: '+e.message,'err');}
+  };
+
+  window.saveConfig=function(){
+    localStorage.setItem('hp_cfg',JSON.stringify({fbKey:document.getElementById('fbKey').value,fbUrl:document.getElementById('fbUrl').value,fbAuth:document.getElementById('fbAuth').value,fbProject:document.getElementById('fbProject').value,examUrl:document.getElementById('examUrl').value}));
+    toast('💾 Config saved');
+  };
+
+  window.loadConfig=function(){
+    const c=JSON.parse(localStorage.getItem('hp_cfg')||'{}');
+    if(c.fbKey)document.getElementById('fbKey').value=c.fbKey;
+    if(c.fbUrl)document.getElementById('fbUrl').value=c.fbUrl;
+    if(c.fbAuth)document.getElementById('fbAuth').value=c.fbAuth;
+    if(c.fbProject)document.getElementById('fbProject').value=c.fbProject;
+    if(c.examUrl)document.getElementById('examUrl').value=c.examUrl;
+    const def={fbKey:'AIzaSyAqVaTAi6FF8F7fgspcF8jxInwPdpe40rs',fbUrl:'https://hangoutpublications-exam-default-rtdb.firebaseio.com',fbAuth:'hangoutpublications-exam.firebaseapp.com',fbProject:'hangoutpublications-exam'};
+    for(const[k,v]of Object.entries(def)){const el=document.getElementById(k);if(el&&!el.value)el.value=v;}
+  };
+
+  window.generateTokens=async function(){
+    const examUrl=document.getElementById('examUrl').value.trim();
+    const raw=document.getElementById('studentList').value.trim();
+    if(!examUrl){toast('Enter the exam URL first','err');return;}
+    if(!raw){toast('Enter at least one student','err');return;}
+    const lines=raw.split('\n').filter(l=>l.trim());
+    let count=0;
+    for(const line of lines){
+      let name,indexNo;
+      if(line.includes('·')){[name,indexNo]=line.split('·').map(s=>s.trim());}
+      else if(line.includes('-')){const p=line.split('-');indexNo=p.pop().trim();name=p.join('-').trim();}
+      else{const p=line.trim().split(/\s+/);indexNo=p.pop();name=p.join(' ');}
+      if(!name)continue;
+      indexNo=indexNo||('IDX'+Date.now().toString(36).slice(-4).toUpperCase());
+      const token='HP'+Date.now().toString(36).toUpperCase().slice(-4)+Math.random().toString(36).slice(2,6).toUpperCase();
+      const data={name,indexNo,token,status:'ready',examUrl,created:Date.now(),deviceId:null};
+      tokens.push(data);
+      if(db){try{await set(ref(db,'tokens/'+token),data);}catch(e){}}
+      count++;await new Promise(r=>setTimeout(r,30));
+    }
+    document.getElementById('studentList').value='';
+    renderTokens();toast('✅ '+count+' token(s) generated');
+  };
+
+  function renderTokens(){
+    const body=document.getElementById('tokenBody');
+    const examUrl=document.getElementById('examUrl').value.trim();
+    document.getElementById('sTotal').textContent=tokens.length;
+    document.getElementById('sReady').textContent=tokens.filter(t=>t.status==='ready').length;
+    document.getElementById('sActive').textContent=tokens.filter(t=>t.status==='active').length;
+    document.getElementById('sDone').textContent=tokens.filter(t=>t.status==='completed'||t.status==='blocked').length;
+    if(!tokens.length){body.innerHTML='<tr class="empty-row"><td colspan="7">No tokens yet.</td></tr>';return;}
+    const sc={ready:'s-ready',active:'s-active',completed:'s-done',blocked:'s-blocked'};
+    body.innerHTML=tokens.map((t,i)=>{
+      const url=t.examUrl||examUrl;
+      const link=url?url+(url.includes('?')?'&':'?')+'token='+t.token:'#';
+      return`<tr>
+        <td style="color:var(--muted);font-size:0.72rem">${i+1}</td>
+        <td><div class="name-cell">${t.name}</div></td>
+        <td><div style="font-size:0.76rem;color:var(--muted)">${t.indexNo||'—'}</div></td>
+        <td><span class="token-code">${t.token}</span></td>
+        <td><button class="icon-btn" onclick="copyLink('${link}')">📋</button></td>
+        <td><span class="status-pill ${sc[t.status]||'s-ready'}">${t.status}</span></td>
+        <td><div style="display:flex;gap:5px">
+          <button class="icon-btn" onclick="sendOne('${t.token}')">📲</button>
+          <button class="icon-btn" onclick="revokeToken('${t.token}')" style="color:var(--red)">✕</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  window.sendOne=function(token){
+    const t=tokens.find(x=>x.token===token);if(!t)return;
+    const url=t.examUrl||document.getElementById('examUrl').value.trim();
+    const link=url+(url.includes('?')?'&':'?')+'token='+t.token;
+    const msg=`🎓 *HangOut Publications · Exam Access*\n\nHello ${t.name} (${t.indexNo}),\n\nYour personal exam link:\n${link}\n\n⚠️ This link is *for you only* — do not share it.\n\n_Addition College_`;
+    window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  };
+
+  window.sendAllWhatsApp=function(){
+    const ready=tokens.filter(t=>t.status==='ready');
+    if(!ready.length){toast('No ready tokens','err');return;}
+    let i=0;function next(){if(i>=ready.length)return;sendOne(ready[i++].token);setTimeout(next,1200);}next();
+  };
+
+  window.copyLink=function(link){navigator.clipboard.writeText(link).then(()=>toast('📋 Link copied!'));};
+
+  window.revokeToken=async function(token){
+    if(!confirm('Revoke this token?'))return;
+    tokens=tokens.filter(t=>t.token!==token);
+    if(db){try{await remove(ref(db,'tokens/'+token));}catch(e){}}
+    renderTokens();toast('Token revoked');
+  };
+
+  window.clearAllTokens=async function(){
+    if(!confirm('Delete ALL tokens?'))return;
+    if(db){for(const t of tokens){try{await remove(ref(db,'tokens/'+t.token));}catch(e){}}}
+    tokens=[];renderTokens();toast('All tokens cleared');
+  };
+
+  window.refreshTokens=async function(){if(!db){toast('Connect Firebase first','err');return;}await loadTokensFromDB();toast('🔄 Refreshed');};
+
+  async function loadTokensFromDB(){
+    if(!db)return;
+    try{const snap=await get(ref(db,'tokens'));tokens=[];if(snap.exists())snap.forEach(c=>tokens.push(c.val()));renderTokens();}catch(e){}
+  }
+
+  window.exportCSV=function(){
+    const examUrl=document.getElementById('examUrl').value.trim();
+    const rows=[['#','Name','Index Number','Token','Exam Link','Status']];
+    tokens.forEach((t,i)=>{const url=t.examUrl||examUrl;const link=url?url+(url.includes('?')?'&':'?')+'token='+t.token:'';rows.push([i+1,t.name,t.indexNo||'',t.token,link,t.status]);});
+    const csv=rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+    const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download='hp-tokens-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+    toast('📥 CSV downloaded');
+  };
+
+  // ── RESULTS ──
+  async function loadResultsFromDB(){
+    if(!db)return;
+    try{const snap=await get(ref(db,'results'));results=[];if(snap.exists())snap.forEach(c=>results.push(c.val()));renderResults();}catch(e){}
+  }
+
+  function renderResults(){
+    const body=document.getElementById('resultsBody');
+    const statsEl=document.getElementById('resultsStats');
+    const total=tokens.length,done=results.length,pending=Math.max(0,total-done);
+    const gc={A:0,B:0,C:0,D:0};results.forEach(r=>{if(gc[r.grade]!==undefined)gc[r.grade]++;});
+    statsEl.innerHTML=`
+      <div style="background:rgba(37,168,90,0.08);border:1px solid rgba(37,168,90,0.2);border-radius:7px;padding:7px 13px;font-size:0.73rem;font-weight:600;color:var(--green)">✅ ${done} Submitted</div>
+      <div style="background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.2);border-radius:7px;padding:7px 13px;font-size:0.73rem;font-weight:600;color:#886600">⏳ ${pending} Pending</div>
+      <div style="background:rgba(13,13,13,0.05);border:1px solid var(--border);border-radius:7px;padding:7px 13px;font-size:0.73rem;font-weight:600;color:var(--muted)">👥 ${total} Total</div>
+      <div style="background:rgba(255,184,0,0.08);border:1px solid rgba(255,184,0,0.2);border-radius:7px;padding:7px 13px;font-size:0.73rem;font-weight:600;color:#886600">A:${gc.A} B:${gc.B} C:${gc.C} D:${gc.D}</div>`;
+    if(!results.length){body.innerHTML='<tr class="empty-row"><td colspan="7">No results yet.</td></tr>';return;}
+    const gradeColor={A:'color:var(--green);background:rgba(26,122,60,0.1)',B:'color:#1d4ed8;background:rgba(29,78,216,0.1)',C:'color:#886600;background:rgba(255,184,0,0.1)',D:'color:var(--red);background:rgba(204,0,0,0.08)'};
+    body.innerHTML=results.map((r,i)=>{
+      const gc2=gradeColor[r.grade]||gradeColor.D;
+      const date=new Date(r.submittedAt).toLocaleString();
+      const hasTheory=r.theoryAnswers&&r.theoryAnswers.length>0;
+      return`<tr>
+        <td style="color:var(--muted);font-size:0.71rem">${i+1}</td>
+        <td><div class="name-cell">${r.studentName}</div><div style="font-size:0.68rem;color:var(--muted)">${date}</div></td>
+        <td><div style="font-size:0.76rem;font-weight:500">${r.studentId||'—'}</div><div style="font-size:0.68rem;color:var(--muted)">${r.studentProg||''}</div></td>
+        <td><div style="font-weight:700;font-size:0.86rem">${r.score}</div><div style="font-size:0.68rem;color:var(--muted)">${r.percentage}%</div></td>
+        <td><span style="display:inline-block;padding:3px 10px;border-radius:20px;font-weight:800;font-size:0.82rem;${gc2}">${r.grade}</span></td>
+        <td style="font-size:0.76rem;color:var(--muted)">${r.timeUsed||'—'}</td>
+        <td>${hasTheory?`<button class="btn btn-outline btn-sm" onclick="viewTheory('${r.token}')">📝 View</button>`:'<span style="font-size:0.7rem;color:var(--muted)">—</span>'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  window.viewTheory=function(token){
+    const r=results.find(x=>x.token===token);if(!r||!r.theoryAnswers)return;
+    document.getElementById('modalStudentName').textContent=r.studentName;
+    document.getElementById('modalStudentInfo').textContent=r.studentId+' · '+r.studentProg+' · Grade '+r.grade+' · '+r.score+' ('+r.percentage+'%)';
+    document.getElementById('modalBody').innerHTML=r.theoryAnswers.map((t,i)=>`
+      <div style="margin-bottom:16px;padding:13px;background:var(--cream);border-radius:9px;border:1px solid var(--border)">
+        <div style="font-size:0.68rem;font-weight:700;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px">Theory Q${i+1} · ${t.marks} marks</div>
+        <div style="font-size:0.82rem;font-weight:600;margin-bottom:7px">${t.question}</div>
+        <div style="font-size:0.8rem;color:#333;line-height:1.7;background:#fff;padding:10px 13px;border-radius:7px;border:1px solid var(--border)">${t.answer||'<em style="color:var(--muted)">No answer</em>'}</div>
+      </div>`).join('');
+    document.getElementById('theoryModal').style.display='flex';
+  };
+
+  window.closeTheoryModal=function(){document.getElementById('theoryModal').style.display='none';};
+
+  window.refreshResults=async function(){if(!db){toast('Connect Firebase first','err');return;}await loadResultsFromDB();toast('🔄 Results refreshed');};
+
+  window.exportResultsCSV=function(){
+    const rows=[['#','Student Name','Student ID','Programme','Score','Percentage','Grade','Time Used','Submitted At']];
+    results.forEach((r,i)=>rows.push([i+1,r.studentName,r.studentId||'',r.studentProg||'',r.score,r.percentage+'%',r.grade,r.timeUsed||'',new Date(r.submittedAt).toLocaleString()]));
+    const csv=rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+    const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download='hp-results-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+    toast('📥 Results CSV downloaded');
+  };
+
+  window.saveSettings=function(){
+    const pw=document.getElementById('s-password').value;
+    const school=document.getElementById('s-school').value;
+    const curr=getSettings();
+    const updated={...curr,school,password:pw||curr.password||'hangout@admin2026'};
+    localStorage.setItem('hp_settings',JSON.stringify(updated));
+    toast('✅ Settings saved!');
+  };
+
+  window.dangerClear=function(){
+    if(!confirm('Delete ALL data? This cannot be undone.'))return;
+    localStorage.removeItem('hp_results');
+    localStorage.removeItem('hp_cfg');
+    tokens=[];results=[];renderTokens();renderResults();
+    toast('🗑️ All data cleared');
+  };
+
+  window.switchTab=function(name){
+    document.querySelectorAll('.tab').forEach((t,i)=>{
+      const tabs=['tokens','results','verify','firebase','settings'];
+      t.classList.toggle('active',tabs[i]===name);
+    });
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    document.getElementById('tab-'+name).classList.add('active');
+  };
+}
+
+// ── TOAST ──
+function toast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show'+(type==='err'?' err':'');
+  setTimeout(()=>t.className='toast',3200);
+}
+window.toast=toast;
+
+function fmtBytes(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';return(b/1048576).toFixed(1)+' MB';}
+window.fmtBytes=fmtBytes;
+
+function checkOnline(){const el=document.getElementById('offlineOverlay');if(el)el.style.display=navigator.onLine?'none':'flex';}
+window.addEventListener('online',checkOnline);
+window.addEventListener('offline',checkOnline);
+checkOnline();
+</script>
+</body>
+</html>
